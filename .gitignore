@@ -98,6 +98,7 @@ logs/
 *.temp
 tmp/
 temp/
+_raw/
 
 # --- Dados sensíveis e exports ---
 *.csv
