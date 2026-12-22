@@ -109,4 +109,5 @@ data/private/
 docs/private/
 
 # --- GitHub Project local (se sincronizar manualmente) ---
-.github/private/
+.github/private/docs/1-discovery/_raw/
+docs/4-delivery/_raw/
