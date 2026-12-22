@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script id="codepen-helper" src="https://helper.codepen.dev/cpe/helper/b21684890fb64fa330a90b2e6f8a77/index.js"></script>
+    <meta charset="UTF-8">
+    <title>BMC/MKY V1.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="/style.cd372fb85148700fa880.css">
+  </head>
+
+  <body>
+    
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Model Canvas Interativo — Academia Meikyô (SAJ)</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --board-bg: #ffffff;
+    --border: #cfd8dc;
+    --header-bg: #1e293b;
+    --header-text: #f8fafc;
+    --accent: #b91c1c;
+    --yellow: #fef08a;
+    --blue: #bae6fd;
+    --green: #bbf7d0;
+    --pink: #fbcfe8;
+    --purple: #e9d5ff;
+    --orange: #fed7aa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .title-group h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-group span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .legend {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.08);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  button {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  button:hover { opacity: 0.9; }
+  button:active { transform: scale(0.98); }
+  .btn-primary { background: #dc2626; color: #fff; }
+  .btn-secondary { background: #334155; color: #f8fafc; }
+  .btn-success { background: #15803d; color: #fff; }
+
+  .canvas-wrapper {
+    flex: 1;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  .bmc-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(150px, 1fr));
+    grid-template-rows: minmax(260px, auto) minmax(260px, auto) minmax(190px, auto);
+    gap: 8px;
+    min-width: 1280px;
+  }
+  .block {
+    background: var(--board-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .block.drag-over {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+  }
+  .block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+  }
+  .block-header h2 {
+    margin: 0;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #0f172a;
+  }
+  .add-btn {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 2px 7px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+  }
+  .add-btn:hover { background: #cbd5e1; }
+
+  #kp { grid-column: 1 / 3; grid-row: 1 / 3; }
+  #ka { grid-column: 3 / 5; grid-row: 1 / 2; }
+  #kr { grid-column: 3 / 5; grid-row: 2 / 3; }
+  #vp { grid-column: 5 / 7; grid-row: 1 / 3; }
+  #cr { grid-column: 7 / 9; grid-row: 1 / 2; }
+  #ch { grid-column: 7 / 9; grid-row: 2 / 3; }
+  #cs { grid-column: 9 / 11; grid-row: 1 / 3; }
+  #cost { grid-column: 1 / 6; grid-row: 3 / 4; }
+  #rev { grid-column: 6 / 11; grid-row: 3 / 4; }
+
+  .notes-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 60px;
+  }
+  #cost .notes-container, #rev .notes-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  #cost .postit, #rev .postit {
+    width: calc(33.33% - 6px);
+    min-width: 170px;
+  }
+
+  .postit {
+    padding: 8px 9px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    cursor: grab;
+    position: relative;
+    border-left: 4px solid rgba(0,0,0,0.18);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .postit:active { cursor: grabbing; }
+  .postit:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.16); }
+  .postit.dragging { opacity: 0.45; }
+
+  .postit-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    opacity: 0.65;
+    font-size: 0.68rem;
+  }
+  .postit:hover .postit-controls { opacity: 1; }
+  .tag-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+  }
+  .actions {
+    display: flex;
+    gap: 4px;
+  }
+  .mini-btn {
+    background: rgba(255,255,255,0.6);
+    border: none;
+    padding: 1px 4px;
+    font-size: 0.68rem;
+    border-radius: 3px;
+    cursor: pointer;
+    color: #1e293b;
+  }
+  .mini-btn:hover { background: #fff; }
+  .postit-text {
+    outline: none;
+    word-wrap: break-word;
+  }
+  .postit-text:focus {
+    background: rgba(255,255,255,0.55);
+    border-radius: 3px;
+    padding: 2px;
+  }
+
+  .c-yellow { background: var(--yellow); }
+  .c-blue   { background: var(--blue); }
+  .c-green  { background: var(--green); }
+  .c-pink   { background: var(--pink); }
+  .c-purple { background: var(--purple); }
+  .c-orange { background: var(--orange); }
+
+  @media print {
+    header { display: none; }
+    .canvas-wrapper { padding: 0; }
+    .bmc-grid { min-width: 100%; }
+  }
+</style>
+
+
+
+<header>
+  <div class="title-group">
+    <h1>🥋 Business Model Canvas — Academia Meikyô (SAJ)</h1>
+    <span>Síntese de Discovery • Clique no texto para editar • Arraste os post-its entre blocos • Salvamento automático local</span>
+  </div>
+  <div class="toolbar">
+    <div class="legend">
+      <span><i class="dot" style="background:#facc15"></i> Geral/Operação</span>
+      <span><i class="dot" style="background:#38bdf8"></i> Kids &amp; Teen</span>
+      <span><i class="dot" style="background:#4ade80"></i> Adulto (16-49)</span>
+      <span><i class="dot" style="background:#f472b6"></i> Karatê Master 50+</span>
+      <span><i class="dot" style="background:#c084fc"></i> Tai Chi Chuan</span>
+    </div>
+    <button class="btn-success" id="btnExport">💾 Baixar HTML Editado</button>
+    <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    <button class="btn-primary" id="btnReset">↺ Restaurar Padrão</button>
+  </div>
+</header>
+
+<div class="canvas-wrapper">
+  <div class="bmc-grid">
+    <div class="block" id="kp" data-block="kp">
+      <div class="block-header">
+        <h2>1. Parcerias-Chave</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="kp">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="kp" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Operação</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Federação / Bancas externas de avaliação para legitimidade nos exames de faixa.</div></div><div class="postit c-blue" draggable="true" data-block="kp" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Kids &amp; Teen</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Fornecedores de kimonos e protetores (condições para parcelamento e banco de seminovos/empréstimo).</div></div><div class="postit c-green" draggable="true" data-block="kp" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Adulto / Docentes</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Convênios e vivências na UFRB e IFBA (captação de professores, técnicos e universitários).</div></div><div class="postit c-purple" draggable="true" data-block="kp" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Tai Chi / Saúde</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Parcerias institucionais em SAJ: Instituto do Diabético, clínicas médicas/fisioterapia e grupos da prefeitura (aulões demonstrativos).</div></div></div>
+    </div>
+
+    <div class="block" id="ka" data-block="ka">
+      <div class="block-header">
+        <h2>2. Atividades-Chave</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="ka">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="ka" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Onboarding</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Aula Experimental estruturada: Régua do Faixa Branca (Kids/Adulto), Triagem Articular de 3 min (Master) e Alinhamento de Curva Gradual (Tai Chi).</div></div><div class="postit c-purple" draggable="true" data-block="ka" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Tai Chi</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Inserir 'Pílulas Filosóficas' de 3 min por aula + vídeos curados no WhatsApp para aprofundar cultura chinesa.</div></div><div class="postit c-green" draggable="true" data-block="ka" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Adulto</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Bloco modular nos 15 min iniciais (19h30–19h45) para absorver trabalhadores atrasados do comércio sem constrangimento.</div></div><div class="postit c-blue" draggable="true" data-block="ka" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Kids &amp; Teen</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Protocolo 'Portão Controlado' na recepção (entrega apenas ao responsável) + emissão de Boletim Trimestral de currículo.</div></div><div class="postit c-yellow" draggable="true" data-block="ka" data-index="4"><div class="postit-controls"><span class="tag-label" contenteditable="true">Comercial</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Follow-up único de 24h pós-experimental (checando reação articular e dúvidas sem pressão invasiva).</div></div></div>
+    </div>
+
+    <div class="block" id="kr" data-block="kr">
+      <div class="block-header">
+        <h2>3. Recursos-Chave</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="kr">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="kr" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Diferencial #1</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Sensei Francisco Júnior: didática paciente, autoridade acolhedora ('firmeza afetuosa') e profundo domínio cultural/técnico.</div></div><div class="postit c-yellow" draggable="true" data-block="kr" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Infraestrutura</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Dojô centralizado em SAJ (próximo à Praça Padre Mateus), limpo, iluminado e com 'espaço com respiro'.</div></div><div class="postit c-blue" draggable="true" data-block="kr" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Pedagógico</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Monitores graduados (Sempais/Sempaizinhos) para apadrinhamento de novatos + kit de protetores para empréstimo.</div></div><div class="postit c-orange" draggable="true" data-block="kr" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Gestão</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Controle digital enxuto de planos, vencimentos e taxas (substituindo planilhas manuais soltas na recepção).</div></div></div>
+    </div>
+
+    <div class="block" id="vp" data-block="vp">
+      <div class="block-header">
+        <h2>4. Proposta de Valor</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="vp">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-blue" draggable="true" data-block="vp" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Kids (5-11)</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Segurança física total, disciplina com firmeza afetuosa, controle absoluto de golpe (sem violência) e visibilidade de evolução para os pais.</div></div><div class="postit c-blue" draggable="true" data-block="vp" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Teen (12-15)</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Pertencimento sem rivalidade tóxica ou exclusão escolar, equilibrando treino (2x/sem) com estudos e boletim direto aos pais.</div></div><div class="postit c-green" draggable="true" data-block="vp" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Adulto (16-49)</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">'Desligue a mente do trabalho': 1h de presença plena, defesa pessoal biomecânica (Bunkai), alívio de estresse e 30 dias sem kimono.</div></div><div class="postit c-pink" draggable="true" data-block="vp" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Master Karatê 50+</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Força funcional, equilíbrio, proteção articular e defesa consciente sem impacto lesivo — zero estigma de 'atividade para fracos'.</div></div><div class="postit c-purple" draggable="true" data-block="vp" data-index="4"><div class="postit-controls"><span class="tag-label" contenteditable="true">Tai Chi Chuan</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">'Meditação em movimento' e ginástica cerebral: calma mental, memória, concentração e equilíbrio em horários compatíveis com a manhã.</div></div></div>
+    </div>
+
+    <div class="block" id="cr" data-block="cr">
+      <div class="block-header">
+        <h2>5. Relacionamento</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="cr">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="cr" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Comunidade</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Espírito de união sem rivalidade interna: ninguém torce contra o colega; eventos extraclasse (Aulões de Bunkai, cerimônias de faixa).</div></div><div class="postit c-pink" draggable="true" data-block="cr" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Cuidado Contínuo</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Acompanhamento próximo em turmas reduzidas com lógica de manutenção vitalícia da saúde (sem 'alta definitiva').</div></div><div class="postit c-blue" draggable="true" data-block="cr" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Transparência</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Boletim Trimestral / Pré-Exame e Cartilha Visual por faixa para engajar famílias em casa.</div></div><div class="postit c-yellow" draggable="true" data-block="cr" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Atendimento</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Comunicação humanizada no WhatsApp (sem cobrança agressiva pós-aula experimental).</div></div></div>
+    </div>
+
+    <div class="block" id="ch" data-block="ch">
+      <div class="block-header">
+        <h2>6. Canais</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="ch">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="ch" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Aquisição</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Landing Pages segmentadas por perfil (Kids, Adulto, Karatê Master, Tai Chi) + Google Meu Negócio / Instagram local em SAJ.</div></div><div class="postit c-yellow" draggable="true" data-block="ch" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Conversão</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">WhatsApp comercial com cardápio transparente de horários, preços e regras para iniciantes.</div></div><div class="postit c-purple" draggable="true" data-block="ch" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Expansão Local</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Indicação boca a boca de alunos promotores + aulões demonstrativos em instituições parceiras (IFBA, UFRB, clínicas).</div></div><div class="postit c-yellow" draggable="true" data-block="ch" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Entrega</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Dojô físico no centro de Santo Antônio de Jesus (horários matinais 06h15/06h30 e 08h30 + noturnos 17h00, 18h30 e 19h30).</div></div></div>
+    </div>
+
+    <div class="block" id="cs" data-block="cs">
+      <div class="block-header">
+        <h2>7. Segmentos de Clientes</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="cs">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-blue" draggable="true" data-block="cs" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Kids &amp; Teen (5-14)</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Mães protetoras/pragmáticas, mães terapêuticas (foco/ansiedade) e adolescentes reservados buscando equilíbrio escolar.</div></div><div class="postit c-green" draggable="true" data-block="cs" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Adultos (16-49)</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Comerciantes/trabalhadores estressados, docentes/acadêmicos (UFRB/IFBA) e jovens universitários iniciantes.</div></div><div class="postit c-pink" draggable="true" data-block="cs" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Master Karatê 50+</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Adultos maduros ativos (50–65+), veteranos de retorno e mulheres 50+ buscando autonomia física e proteção articular.</div></div><div class="postit c-purple" draggable="true" data-block="cs" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Tai Chi 50+ &amp; Ativos</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Profissionais/docentes buscando 'ginástica cerebral' cedo (06h15) e aposentados 65+ buscando equilíbrio/convívio (08h30).</div></div></div>
+    </div>
+
+    <div class="block" id="cost" data-block="cost">
+      <div class="block-header">
+        <h2>8. Estrutura de Custos</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="cost">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="cost" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Fixos</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Aluguel do espaço central em SAJ, energia, água, limpeza e manutenção do tatame.</div></div><div class="postit c-yellow" draggable="true" data-block="cost" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Equipe</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Horas-aula do Sensei Francisco Júnior, apoio de recepção/controle de acesso e bolsa/incentivo para monitores (Sempais).</div></div><div class="postit c-orange" draggable="true" data-block="cost" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Materiais &amp; Marketing</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Protetores de empréstimo, kit de kimonos seminovos, impressão de cartilhas/boletins e tráfego pago local segmentado.</div></div></div>
+    </div>
+
+    <div class="block" id="rev" data-block="rev">
+      <div class="block-header">
+        <h2>9. Fontes de Receita</h2>
+        <button class="add-btn" title="Adicionar Post-it" data-add="rev">+</button>
+      </div>
+      <div class="notes-container"><div class="postit c-yellow" draggable="true" data-block="rev" data-index="0"><div class="postit-controls"><span class="tag-label" contenteditable="true">Recorrência</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Mensalidades recorrentes posicionadas na faixa competitiva de R$ 150,00 a R$ 190,00/mês (planos 2x ou 3x/semana).</div></div><div class="postit c-green" draggable="true" data-block="rev" data-index="1"><div class="postit-controls"><span class="tag-label" contenteditable="true">Cross-Sell</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Plano Combo 'Mente &amp; Corpo' (permissão para combinar Karatê + Tai Chi ou Muay Thai na mesma escola).</div></div><div class="postit c-blue" draggable="true" data-block="rev" data-index="2"><div class="postit-controls"><span class="tag-label" contenteditable="true">Planos Familiares</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Pacotes para irmãos ou Mãe/Pai + Filho treinando na mesma grade.</div></div><div class="postit c-yellow" draggable="true" data-block="rev" data-index="3"><div class="postit-controls"><span class="tag-label" contenteditable="true">Eventos &amp; Produtos</span><div class="actions"><button class="mini-btn" title="Trocar cor">🎨</button><button class="mini-btn" title="Excluir post-it">✕</button></div></div><div class="postit-text" contenteditable="true">Taxas transparentes de exames de faixa, seminários especiais e venda/intermediação parcelada de kimonos.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script id="initial-data" type="application/json">
+{
+  "kp": [
+    {
+      "color": "c-yellow",
+      "tag": "Operação",
+      "text": "Federação / Bancas externas de avaliação para legitimidade nos exames de faixa."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Kids & Teen",
+      "text": "Fornecedores de kimonos e protetores (condições para parcelamento e banco de seminovos/empréstimo)."
+    },
+    {
+      "color": "c-green",
+      "tag": "Adulto / Docentes",
+      "text": "Convênios e vivências na UFRB e IFBA (captação de professores, técnicos e universitários)."
+    },
+    {
+      "color": "c-purple",
+      "tag": "Tai Chi / Saúde",
+      "text": "Parcerias institucionais em SAJ: Instituto do Diabético, clínicas médicas/fisioterapia e grupos da prefeitura (aulões demonstrativos)."
+    }
+  ],
+  "ka": [
+    {
+      "color": "c-yellow",
+      "tag": "Onboarding",
+      "text": "Aula Experimental estruturada: Régua do Faixa Branca (Kids/Adulto), Triagem Articular de 3 min (Master) e Alinhamento de Curva Gradual (Tai Chi)."
+    },
+    {
+      "color": "c-purple",
+      "tag": "Tai Chi",
+      "text": "Inserir 'Pílulas Filosóficas' de 3 min por aula + vídeos curados no WhatsApp para aprofundar cultura chinesa."
+    },
+    {
+      "color": "c-green",
+      "tag": "Adulto",
+      "text": "Bloco modular nos 15 min iniciais (19h30–19h45) para absorver trabalhadores atrasados do comércio sem constrangimento."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Kids & Teen",
+      "text": "Protocolo 'Portão Controlado' na recepção (entrega apenas ao responsável) + emissão de Boletim Trimestral de currículo."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Comercial",
+      "text": "Follow-up único de 24h pós-experimental (checando reação articular e dúvidas sem pressão invasiva)."
+    }
+  ],
+  "kr": [
+    {
+      "color": "c-yellow",
+      "tag": "Diferencial #1",
+      "text": "Sensei Francisco Júnior: didática paciente, autoridade acolhedora ('firmeza afetuosa') e profundo domínio cultural/técnico."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Infraestrutura",
+      "text": "Dojô centralizado em SAJ (próximo à Praça Padre Mateus), limpo, iluminado e com 'espaço com respiro'."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Pedagógico",
+      "text": "Monitores graduados (Sempais/Sempaizinhos) para apadrinhamento de novatos + kit de protetores para empréstimo."
+    },
+    {
+      "color": "c-orange",
+      "tag": "Gestão",
+      "text": "Controle digital enxuto de planos, vencimentos e taxas (substituindo planilhas manuais soltas na recepção)."
+    }
+  ],
+  "vp": [
+    {
+      "color": "c-blue",
+      "tag": "Kids (5-11)",
+      "text": "Segurança física total, disciplina com firmeza afetuosa, controle absoluto de golpe (sem violência) e visibilidade de evolução para os pais."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Teen (12-15)",
+      "text": "Pertencimento sem rivalidade tóxica ou exclusão escolar, equilibrando treino (2x/sem) com estudos e boletim direto aos pais."
+    },
+    {
+      "color": "c-green",
+      "tag": "Adulto (16-49)",
+      "text": "'Desligue a mente do trabalho': 1h de presença plena, defesa pessoal biomecânica (Bunkai), alívio de estresse e 30 dias sem kimono."
+    },
+    {
+      "color": "c-pink",
+      "tag": "Master Karatê 50+",
+      "text": "Força funcional, equilíbrio, proteção articular e defesa consciente sem impacto lesivo — zero estigma de 'atividade para fracos'."
+    },
+    {
+      "color": "c-purple",
+      "tag": "Tai Chi Chuan",
+      "text": "'Meditação em movimento' e ginástica cerebral: calma mental, memória, concentração e equilíbrio em horários compatíveis com a manhã."
+    }
+  ],
+  "cr": [
+    {
+      "color": "c-yellow",
+      "tag": "Comunidade",
+      "text": "Espírito de união sem rivalidade interna: ninguém torce contra o colega; eventos extraclasse (Aulões de Bunkai, cerimônias de faixa)."
+    },
+    {
+      "color": "c-pink",
+      "tag": "Cuidado Contínuo",
+      "text": "Acompanhamento próximo em turmas reduzidas com lógica de manutenção vitalícia da saúde (sem 'alta definitiva')."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Transparência",
+      "text": "Boletim Trimestral / Pré-Exame e Cartilha Visual por faixa para engajar famílias em casa."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Atendimento",
+      "text": "Comunicação humanizada no WhatsApp (sem cobrança agressiva pós-aula experimental)."
+    }
+  ],
+  "ch": [
+    {
+      "color": "c-yellow",
+      "tag": "Aquisição",
+      "text": "Landing Pages segmentadas por perfil (Kids, Adulto, Karatê Master, Tai Chi) + Google Meu Negócio / Instagram local em SAJ."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Conversão",
+      "text": "WhatsApp comercial com cardápio transparente de horários, preços e regras para iniciantes."
+    },
+    {
+      "color": "c-purple",
+      "tag": "Expansão Local",
+      "text": "Indicação boca a boca de alunos promotores + aulões demonstrativos em instituições parceiras (IFBA, UFRB, clínicas)."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Entrega",
+      "text": "Dojô físico no centro de Santo Antônio de Jesus (horários matinais 06h15/06h30 e 08h30 + noturnos 17h00, 18h30 e 19h30)."
+    }
+  ],
+  "cs": [
+    {
+      "color": "c-blue",
+      "tag": "Kids & Teen (5-14)",
+      "text": "Mães protetoras/pragmáticas, mães terapêuticas (foco/ansiedade) e adolescentes reservados buscando equilíbrio escolar."
+    },
+    {
+      "color": "c-green",
+      "tag": "Adultos (16-49)",
+      "text": "Comerciantes/trabalhadores estressados, docentes/acadêmicos (UFRB/IFBA) e jovens universitários iniciantes."
+    },
+    {
+      "color": "c-pink",
+      "tag": "Master Karatê 50+",
+      "text": "Adultos maduros ativos (50–65+), veteranos de retorno e mulheres 50+ buscando autonomia física e proteção articular."
+    },
+    {
+      "color": "c-purple",
+      "tag": "Tai Chi 50+ & Ativos",
+      "text": "Profissionais/docentes buscando 'ginástica cerebral' cedo (06h15) e aposentados 65+ buscando equilíbrio/convívio (08h30)."
+    }
+  ],
+  "cost": [
+    {
+      "color": "c-yellow",
+      "tag": "Fixos",
+      "text": "Aluguel do espaço central em SAJ, energia, água, limpeza e manutenção do tatame."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Equipe",
+      "text": "Horas-aula do Sensei Francisco Júnior, apoio de recepção/controle de acesso e bolsa/incentivo para monitores (Sempais)."
+    },
+    {
+      "color": "c-orange",
+      "tag": "Materiais & Marketing",
+      "text": "Protetores de empréstimo, kit de kimonos seminovos, impressão de cartilhas/boletins e tráfego pago local segmentado."
+    }
+  ],
+  "rev": [
+    {
+      "color": "c-yellow",
+      "tag": "Recorrência",
+      "text": "Mensalidades recorrentes posicionadas na faixa competitiva de R$ 150,00 a R$ 190,00/mês (planos 2x ou 3x/semana)."
+    },
+    {
+      "color": "c-green",
+      "tag": "Cross-Sell",
+      "text": "Plano Combo 'Mente & Corpo' (permissão para combinar Karatê + Tai Chi ou Muay Thai na mesma escola)."
+    },
+    {
+      "color": "c-blue",
+      "tag": "Planos Familiares",
+      "text": "Pacotes para irmãos ou Mãe/Pai + Filho treinando na mesma grade."
+    },
+    {
+      "color": "c-yellow",
+      "tag": "Eventos & Produtos",
+      "text": "Taxas transparentes de exames de faixa, seminários especiais e venda/intermediação parcelada de kimonos."
+    }
+  ]
+}
+</script>
+
+<script>
+const COLORS = [
+  { cls: 'c-yellow', label: 'Geral' },
+  { cls: 'c-blue',   label: 'Kids/Teen' },
+  { cls: 'c-green',  label: 'Adulto' },
+  { cls: 'c-pink',   label: 'Master Karatê' },
+  { cls: 'c-purple', label: 'Tai Chi' },
+  { cls: 'c-orange', label: 'Alerta/Gap' }
+];
+
+const STORAGE_KEY = 'meikyo_bmc_v2';
+
+function getDefaultData() {
+  const raw = document.getElementById('initial-data').textContent;
+  return JSON.parse(raw);
+}
+
+let state;
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  state = saved ? JSON.parse(saved) : getDefaultData();
+} catch (e) {
+  state = getDefaultData();
+}
+
+let draggedItem = null;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function render() {
+  Object.keys(state).forEach(blockId => {
+    const container = document.querySelector('#' + blockId + ' .notes-container');
+    if (!container) return;
+    container.innerHTML = '';
+    state[blockId].forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'postit ' + item.color;
+      card.draggable = true;
+      card.dataset.block = blockId;
+      card.dataset.index = idx;
+
+      card.addEventListener('dragstart', e => {
+        draggedItem = { blockId, idx };
+        card.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+        draggedItem = null;
+      });
+
+      const controls = document.createElement('div');
+      controls.className = 'postit-controls';
+
+      const tagSpan = document.createElement('span');
+      tagSpan.className = 'tag-label';
+      tagSpan.contentEditable = true;
+      tagSpan.textContent = item.tag || 'Nota';
+      tagSpan.addEventListener('blur', () => {
+        state[blockId][idx].tag = tagSpan.textContent.trim();
+        saveState();
+      });
+      tagSpan.addEventListener('mousedown', e => e.stopPropagation());
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const colorBtn = document.createElement('button');
+      colorBtn.className = 'mini-btn';
+      colorBtn.title = 'Trocar cor';
+      colorBtn.textContent = '🎨';
+      colorBtn.onclick = e => {
+        e.stopPropagation();
+        const currIdx = COLORS.findIndex(c => c.cls === item.color);
+        const next = COLORS[(currIdx + 1) % COLORS.length];
+        state[blockId][idx].color = next.cls;
+        saveState();
+        render();
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'mini-btn';
+      delBtn.title = 'Excluir post-it';
+      delBtn.textContent = '✕';
+      delBtn.onclick = e => {
+        e.stopPropagation();
+        state[blockId].splice(idx, 1);
+        saveState();
+        render();
+      };
+
+      actions.append(colorBtn, delBtn);
+      controls.append(tagSpan, actions);
+
+      const textDiv = document.createElement('div');
+      textDiv.className = 'postit-text';
+      textDiv.contentEditable = true;
+      textDiv.textContent = item.text;
+      textDiv.addEventListener('blur', () => {
+        state[blockId][idx].text = textDiv.textContent.trim();
+        saveState();
+      });
+      textDiv.addEventListener('mousedown', () => { card.draggable = false; });
+      textDiv.addEventListener('mouseup', () => { card.draggable = true; });
+      textDiv.addEventListener('mouseleave', () => { card.draggable = true; });
+
+      card.append(controls, textDiv);
+      container.appendChild(card);
+    });
+  });
+}
+
+document.querySelectorAll('.block').forEach(block => {
+  block.addEventListener('dragover', e => {
+    e.preventDefault();
+    block.classList.add('drag-over');
+  });
+  block.addEventListener('dragleave', () => {
+    block.classList.remove('drag-over');
+  });
+  block.addEventListener('drop', e => {
+    e.preventDefault();
+    block.classList.remove('drag-over');
+    if (!draggedItem) return;
+    const targetBlock = block.dataset.block;
+    const moved = state[draggedItem.blockId].splice(draggedItem.idx, 1)[0];
+    state[targetBlock].push(moved);
+    saveState();
+    render();
+  });
+});
+
+document.querySelectorAll('[data-add]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const blockId = btn.dataset.add;
+    state[blockId].push({
+      color: 'c-yellow',
+      tag: 'Novo Insight',
+      text: 'Clique aqui para editar este post-it...'
+    });
+    saveState();
+    render();
+  });
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (confirm('Deseja restaurar todos os post-its para a versão original do Discovery?')) {
+    state = getDefaultData();
+    saveState();
+    render();
+  }
+});
+
+document.getElementById('btnExport').addEventListener('click', () => {
+  const docClone = document.documentElement.cloneNode(true);
+  const dataEl = docClone.querySelector('#initial-data');
+  if (dataEl) {
+    dataEl.textContent = '\n' + JSON.stringify(state, null, 2) + '\n';
+  }
+  const htmlOut = '<!DOCTYPE html>\n' + docClone.outerHTML;
+  const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bmc-interativo-meikyo.html';
+  a.click();
+});
+
+render();
+</script>
+
+
+    <script src="/script.cd372fb85148700fa880.js"></script>
+  
+
+</body></html>
