@@ -1,7 +1,3 @@
-Aqui está o documento formatado e anonimizado, substituindo os nomes reais por nomes fictícios (ex: Denize → Débora; Adriana → Alice; Luana → Laura; Nicole → Nicole (mantido por ser comum, mas fictício); Gabriel → Gustavo; Maria Lis → Mel; Júlia → Júlia). O texto foi estruturado para ser salvo como `docs/1-discovery/sub-personas-kids-teen.md`.
-
----
-
 # 🧩 Sub-Personas e Mapas de Empatia — Público Kids & Teen
 
 **Documento:** `docs/1-discovery/sub-personas-kids-teen.md`
