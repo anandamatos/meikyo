@@ -92,3 +92,8 @@ O modelo tradicional de "escola de ofício" — transmissão empírica conduzida
 - **Declínio dos clubes sociais tradicionais:** Entre 1970 e 1990, o **Clube dos 100** era epicentro da vida social, cultural e esportiva das famílias de maior poder aquisitivo e da classe média, garantindo frequência diária constante de sócios e dependentes aos dojôs instalados. Com a expansão imobiliária, condomínios fechados com áreas de lazer próprias e diversificação do entretenimento, o modelo entrou em declínio operacional, fragilizando a **captação passiva** de alunos.
 - **Concorrência com academias de fitness e estúdios de nicho:** Presença massiva de academias de musculação de grande porte, estúdios de treinamento funcional, boxes de Crossfit e redes conectadas a plataformas corporativas de benefícios de bem-estar. Ambientes climatizados, flexibilidade de horários e promessas de resultados estéticos em prazos mais curtos competem diretamente pelo tempo livre e orçamento das famílias.
 - **Alteração no perfil de retenção:** Antes, a prática marcial era compromisso formador para a vida inteira, com turmas estáveis progredindo juntas até a faixa-preta; atualmente há maior **rotatividade (churn rate)** e busca por novidade constante, com abandono após as primeiras graduações (**faixa amarela ou vermelha**), reduzindo drasticamente os candidatos a exames intermediários e avançados.
+
+---
+**Status:** Revisado na Etapa 4 (PR de consolidação)
+**Última atualização:** 2026-12-21
+**Fontes:** Pesquisa secundária (história do Karatê em SAJ, literatura de gestão esportiva, panorama concorrencial local)
