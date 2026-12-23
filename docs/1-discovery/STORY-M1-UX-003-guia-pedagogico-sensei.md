@@ -1,3 +1,5 @@
+> **Story:** STORY-M1-UX-003 | **Status:** Revisado (Etapa 5) | **Data:** 2026-12-22
+
 # 📋 Guia Pedagógico de Diferenciação por Sub-Persona
 
 **Documento:** `docs/1-discovery/guia-pedagogico-sensei.md`

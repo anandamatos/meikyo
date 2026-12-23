@@ -1,3 +1,5 @@
+> **Story:** STORY-M1-UX-003 | **Status:** Revisado (Etapa 5) | **Data:** 2026-12-22
+
 # 🗺️ Jornada 1 (Refinada) — Público Kids & Teen (5 a 14 anos)
 
 * **Decisor:** Mães e pais de Santo Antônio de Jesus – BA (divididos entre o perfil *Protetor/Pragmático* e o *Terapêutico/Inclusivo*).
