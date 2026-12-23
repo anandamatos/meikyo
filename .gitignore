@@ -111,3 +111,4 @@ docs/private/
 # --- GitHub Project local (se sincronizar manualmente) ---
 .github/private/docs/1-discovery/_raw/
 docs/4-delivery/_raw/
+docs/2-design/_raw/
