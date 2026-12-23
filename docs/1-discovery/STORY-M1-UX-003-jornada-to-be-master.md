@@ -1,3 +1,5 @@
+> **Story:** STORY-M1-UX-003 | **Status:** Revisado (Etapa 5) | **Data:** 2026-12-22
+
 # 🗺️ Jornada 2 (Refinada) — Público Adulto (16 a 49 anos — Karatê Adulto)
 
 * **Perfis Contemplados:** Trabalhadores do comércio/serviços e profissionais liberais (*Profissional Estressado*), docentes e pós-graduandos da UFRB/IFBA (*Mulher/Acadêmica*) e estudantes/jovens em início de carreira (*Jovem Universitário*) em Santo Antônio de Jesus – BA.
